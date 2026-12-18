@@ -1,0 +1,301 @@
+---
+title: "Aproximación al estado actual de la riqueza de avifauna y la distribución de su abundacia en la vía del algodón, Juan mina - Tubará entre los kilómetros 13 y 15"
+format:
+  plantilla_laboratorio_ua-typst: default
+author: 
+- "Nelson Pulecio"
+programa: "Biología"
+asignatura: "Zoología 3"
+sede: "Puerto Colombia - Atlántico"
+date: "today"
+linea-seccion: true
+number-sections: false
+bibliography: resources/references.bib
+csl: resources/apa.csl
+toc: true 
+toc-title: "Contenido"
+lang: es
+---
+
+```{=typst}
+#show figure.where(kind: "quarto-float-tbl"): set block(breakable: true)
+```
+# Resumen
+
+la literatura respecto el estado de la avifauna en la vía del algodón (Juan mina - Tubará, Barranquilla, Atlántico) es escasa y poco documentada, por ende, se presenta una aproximación al estado de la riqueza y distribución de la abundancia de la avifauna asociada a la vía del algodón entre los kilómetros 15 y 13 mediante el uso de herramientas informáticas, métodos de muestreo no estandarizados y el uso de estimadores no paramétricos, se encontró que existe una riqueza estimada de aproximadamente 112 especies con una representatividad del muestreo del 78% y una incertidumbre de ±5.05 para ACE, la cantidad de individuos avistados fue de 710 especies distribuidos en 16 ordenes, 35 familias, 73 géneros y 87 especies dentro de los cuales se encontró una distribución de la abundancia de 0.803 según el índice de equitatividad de Pielou (J'). Las especies con mayor abundancia relativa fueron el *Coragyps atratus* seguido del *Cathartes aura* y el *Vanellus chilensis* sugiriendo una posible tendencia hacia la predominancia de especies asociadas a entornos intervenidos, se sugiere ampliar el estudio a más zonas de la carretera con un mayor esfuerzo de muestreo, así como relacionar el impacto de la vegetación y la industrialización en la avifauna.
+
+**Palabras clave**: Avifauna, estimadores no paramétricos, riqueza, abundancia
+
+# Abstract
+
+Literature regarding the status of the avifauna along the "Vía del Algodón" (Juan Mina – Tubará, Barranquilla, Atlántico) is scarce and poorly documented. Consequently, this study provides an assessment of the species richness and the distribution of abundance of the avifauna found along this road—specifically between kilometers 15 and 13—using computational tools, non-standardized sampling methods, and non-parametric estimators. An estimated richness of approximately 112 species was identified, with a sampling representativeness of 78% and an uncertainty of ±5.05 (based on the ACE estimator). A total of 710 individual birds were observed, representing 16 orders, 35 families, 73 genera, and 87 species; the distribution of abundance, as measured by Pielou’s evenness index (J'), was 0.803. The species with the highest relative abundance were *Coragyps atratus*, followed by *Cathartes aura* and *Vanellus chilensis*, suggesting a potential trend toward the predominance of species associated with human-altered environments. It is recommended that the study be expanded to other sections of the road with increased sampling effort, and that the impacts of vegetation and industrialization on the avifauna be further investigated.
+
+**Keywords**: Avifauna, non-parametric estimators, richness, abundance
+
+# Introducción
+
+El estudio de la riqueza y la diversidad constituye un tópico de interés no solo para los académicos, sino que también para cualquier rubro que esté vinculado de alguna forma con el medio, desde comunidades que dependen del turismo hasta entes gubernamentales que reconocen a la diversidad y riqueza biológica como un patrimonio insustituible, ya que cada especie es el resultado de un proceso evolutivo de millones de años. Aunque actualmente se reconoce que las especies se están viendo afectadas y reducidas debido al impacto que tienen los seres humanos en los ecosistemas donde estas especies cohabitan [@halffterDiversidadBiologicaIberoamerica1992] no se tiene conocimiento respecto al estado actual de la diversidad y riqueza de muchos grupos de animales en ciertas zonas de Colombia.
+
+En el caso especifico de las aves, en Colombia, específicamente en el corregimiento de Juan mina, Barranquilla Atlántico el estado de la avifauna en términos de estudios académicos y biológicos documentados es muy pobre, aunque se han hecho esfuerzos de conservación en sitios como el arroyo león para el paso de las aves migratorias[@mediaCAFBarranquillaImpulsaran] los tramos que cubren estos proyectos son en las secciones asociadas a la ciénaga de Mallorquín, más acorde con los intereses económicos y urbanísticos de la ciudad que con esfuerzos de conservación real.
+
+Bajo ese contexto se hace fundamental establecer antecedentes actuales referentes a la avifauna asociada a juan mina y sus áreas circundantes, como la carreta del algodón donde se ubican diversas zonas industriales y haciendas llenas de ganado, se propone un esfuerzo de muestreo no sistematizado y el uso de modelos estadísticos para ofrecer una aproximación al estado actual de la riqueza de la avifauna asociada a la zona industrial de juan mina (Vía del algodón, carretera Tubará - Juan mina) con el objetivo de conocer ¿Cuál es la aproximación al estado actual de la riqueza y distribución de la abundancia de avifauna asociada a la vía del algodón en sus kilómetros 15 y 13? A su vez se recomienda continuar y expandir los muestreos en tiempo y áreas, estudiar la influencia de las plantas en las poblaciones de aves e implementar métodos para cuantificar el impacto de la industrialización en el sector para futuras investigaciones.
+
+# Estado del arte
+
+Juan mina es un corregimiento situado al sur-occidente de la ciudad de Barranquilla, específicamente entre esta ultima y Tubará cuya historia está bien documentada gracias a trabajos como el de @villalonBarranquillaDeterioroSu2017 donde explora el desarrollo del corregimiento en base a registros históricos verificarles,en sus trabajos, Villalón destaca a Juan mina con relevancia en el paisaje natural de Barranquilla y se apoya en registros como los hechos por Dugand el cual resalta que durante los años 1926 a 1939 Juan mina todavía contaba con parches importantes de bosque seco tropical primario.
+
+De este modo, aunque Juan mina fue adjudicado a Barranquilla mediante la ley del 7 de octubre de 1857 en los principios de siglo XX seguía sin haber una carretera que conectara Tubará con Barranquilla, sino solo un (y en consecuencia en Juan mina) sino solo un sendero, en aquel contexto, @villalonBarranquillaDeterioroSu2017 resalta el relato de los geógrafos Vergara y Velasco quienes describen la zona como un sendero complejo de trancitar conformado por una rocosa muralla, mas sin embargo también ofrece hermosos paisajes. La carretera en Juan mina no empieza a construirse hasta aproximadamente la decada 1920, cuando se empezó a sembrar algodón en la zona debido a la instalación de la empresa Tejidos Obregón. La cual desde 1957 se encuentra disuelta [@meisel-rocaFabricaTejidosObregon2008].
+
+Sin embargo la historia ecológica de Juan mina y la vía del algodón está documentada al menos desde 1870 donde, según los el trabajo de @villalonBarranquillaDeterioroSu2017, parte de los travesaños utilizados en la construcción y mantenimiento del ferrocarril de Bolivar (cuya construcción inicia a partir de 1865) provenían en parte de los bosques de Juan mina hasta al menos 1936 casi un siglo después basándose en las observaciones que realizó Dugand. Siendo quizá esta la razón por la cual el mismo Dugand encontró solo parches de bosque primario entre los años de 1926 y 1939. Para 1970 el mismo Dugand resalta la desaparición del bosque primario en Juan mina y bosques circunvecinos reducidos a parques inconexos que para ese momento seguía siendo degradado por las comunidades campesinas circundantes para la obtención de carbón de leña, de esta forma, dugand señala a la quema y tala masiva como principales responsables.
+
+En lo que respecto a trabajos de avifauna realizados en la zona, el más importante se ubica dentro del trabajo sobre la caracterización de la avifauna que hizo @dugandAvesDepartamentoAtlantico1947 durante el mismo periodo de tiempo en el que Juan mina experimentaba uno de sus picos de explotación. Se describe a la vegetación como caducifolia indicando que Juan mina es parte del bosque seco tropical, característico del departamento del atlántico. El trabajo fue publicado antes de sus declaraciones en 1970 sobre el estado del sitio. Entre las aves que caracterizó se puedes destacar las siguientes especies; *Hypomorphnus urubitinga urubitinga* (Actual *Buteogallus urubitinga*) del cual se menciona que es relativamente frecuente en los bosques de la región, *Ortalis garrula garrula* (Actual *Ortalis garrula*) una especie cuya presencia es importante en el ecosistema del bosque seco tropical de la región atlántico al ser considerada una especie sombrilla, *Amazona ochrocephala panamensis* (La cual puede referirse a la subespecie de mismo nombre o a la especie *ochrocephala panamensis*) donde destaca grandes bandadas y su uso entre los locales como "loro parlero" siendo según Dugand fáciles de domesticar, *Todirostrum cinereum cinereum* (Actual *Todirostrum cinereum*) el cual menciona como la especie más abundante de Todirostrum en el departamento, destacando abundancia en juan mina, entre otros.
+
+# Objetivo general
+
+- Ofrecer una aproximación del estado actual de la riqueza y distribución de la abundancia de las especies de aves en la vía del algodón, actual vía Barranquilla - Tubará entre los kilómetros 13 y 15
+
+### Objetivos específicos
+
+- Establecer una aproximación de la riqueza de aves mediante un esfuerzo de muestreo no sistematizado sobre la vía del algodón entre sus kilómetros 13 y 15 mediante
+
+- Determinar la distribución de la abundancia entre la riqueza de especies
+
+- establecer una aproximación a los principales gremios tróficos identificados y posibles explicaciones respecto a la abundancia de los mismos, sentando un precedente para futuras investigaciones.
+
+# Metodología
+
+## Área de estudio
+
+La carretera que conecta a Barranquilla con Tubará, conocida con varios nombres según el contexto entre los cuales se encuentran; Vía Barranquilla - Tubará, Vía Juan mina - Tubará, Carrera 38 y Circunvalar con 38. En términos técnicos la vía del algodón se divide en dos tramos, donde el tramo urbano que conecta internamente la ciudad de Barranquilla, mientras que, el tramo rural (vía del algodón) conecta a Barranquilla con Tubará e inicia desde la calle 110 Circunvalar con calle 38, donde atraviesa el corregimiento de juan mina y se extiende a su zona industrial hasta conectar con Tubará [@JerarquiaVialDistrito] dicha vía está llena de parques industriales y sitios de interés para la ciudad como por ejemplo la zona franca las Cayennas, parque industrial Zilog, Parque industrial Clavería y el caso particular del relleno sanitario (los Pocitos) a donde llegan los residuos de la ciudad de Barranquilla. El estudio se realizó específicamente entre los kilómetros 13 y 15 de la vía del algodón, entre el relleno sanitario y el letrero de Tubará, sobre dos caminos de libre transecto.
+
+### Transecto 1: Las Haciendas.
+
+Dentro de este contexto, los sitios específicos utilizados durante el muestreo fueron un par de transectos denominados en este estudio como "Las haciendas" y "Relleno sanitario" estando el primero de ellos ubicado a aproximadamente 13km respecto a la intercepción circunvalar - vía del algodón (Carrera 38 con calle 110, circunvalar) es un transecto del cual se tomó una distancia de 0.8km para la realización de este estudio, dicho transecto se caracteriza por una abundante presencia de haciendas, las cuales, son previos privados. Muchas de ellas contienen amplios cuerpos de agua en su interior para abastecer al ganado que se encuentra en varias de ellas, en consecuencia la extensión arborícola en dicha zona es pobre dentro de los previos privados esto sumado a la cercanía con la vía del algodón genera altas temperaturas en horas próximas al medio día. ( @fig-uno )
+
+![Foto de las Haciendas, donde A y B son los cuerpos de agua dentro los predios privados y C corresponde al transecto realizado durante la etapa de campo. Imagen satelital tomada de @EBirdDescubreNuevo](resources/las_haciendas/las_haciendas.png){#fig-uno fig-alt="Recorrido de las Haciendas" fig-align="center"}
+
+### Transecto 2: El relleno sanitario.
+
+A 15km de Barranquilla y 1,4km respecto al punto anterior se encuentra el relleno sanitario, denominado los pocitos, el cual según la @InformeAnualSobre está ubicado en un área de 135 hectáreas, donde 75 hectáreas efectúan la disposición de desechos sólidos y los residuos como lixiviados (liquido resultante tras el traspaso por un material solido llevandose particulas solidas en el proceso, en este caso, residuos orgánicos sólidos) y el BIOGAS son reutilizados para regar zonas verdes o para producción de energía. La zona de estudio se ubica específicamente al lado de la entrada del relleno sanitario, abarca casi un kilómetro desde la vía del algodón. También cuenta con cuerpos de agua pero mucho más pequeños y numerosos que en las haciendas, siendo un total de tres de los cuales el más grande figura como uno artificial con vegetación prácticamente homogénea, siendo las pocas excepciones a esto arboles secos presentes en la zona ya que dicho cuerpo de agua figura como el punto de llegada de aguas negras, se desconoce si está o no relacionado a las actividades del relleno sanitario, sin embargo, en la zona previa al cuerpo de aguas se encuentra una vegetación más variada respecto a las haciendas, aunque el estado de la vegetación no es constante se diferencia una clara degradación del paisaje en cuanto más se acerca a las aguas residuales, llegando a encontrar zonas llenas de arboles secos donde la Riqueza de avifauna tiende a ser homogénea. ( @fig-dos )
+
+![Foto de la ruta circundante al relleno sanitario, donde A y B son fotos del punto final de la ruta y C es el recorrido realizado durante la etapa de campo. Foto satelital tomada de @EBirdDescubreNuevo](resources/relleno_sanitario/relleno_Sanitario_ruta.png){#fig-dos}
+
+### Método de muestreo
+
+El método de muestreo implementado para la fase de campo fue método de muestreo por puntos extensivos el propuesto por @ralphManualMeacutetodosCampo1996 modificando la distancia de los intervalos recomendados debido a las características del sitio y las limitaciones del proyecto. Los recorridos se realizaron en los días 30 de octubre, 16 de noviembre y 28 de noviembre, los recorridos se empezaron desde las 7:00AM hasta las 11:00AM, cada recorrido tiene una distancia de aproximadamente 0.8KM, como herramientas el monitoreo en campo se utilizó la app de Ebird [@EBirdDescubreNuevo] apoyándose en herramientas digitales para la identificación de especies más crípticas como la app de Merlín.
+
+### Análisis estadístico
+
+Para facilitar el traspaso de los datos a un formato más manejable el proceso se dividió en dos etapas grandes a partir de las listas de ebird, para la primera etapa se utilizó un script de Python que utiliza la API proporcionada por Cornell labs para obtener los datos de las listas mediante su código identificador, a diferencia del proceso común que ofrece la plataforma (descargar directamente el csv) dicho método permite obtener información relevante para el estudio sin tener que consultar otras fuentes en un formato manejable, como columnas relacionadas al orden familia y género del ave observada en campo, información que no proporciona la descargar por el método tradicional.
+
+Para la segunda etapa se utilizó R para el análisis exploratorio de los datos mediante el conjunto de paquetes Tidyverse [@tidyverse]. La construcción de las curvas de acumulación de especies para determinar la representatividad del muestreo se realizó mediante la función `rarefy()` del paquete Vegan donde el esfuerzo de muestreo se representó mediante la cantidad de individuos avistados en campo en relación a la cantidad de especies esperadas para una n cantidad de individuos, los indices de Riqueza de Shannon-Wiener (H') y equitatividad de Pielou (J') así como los indicadores no paramétricos CHAO1 y ACE también fueron realizados con el paquete Vegan[@vegan]. para la construcción de las tablas se utilizaron los paquetes Tinytable [@tinytable] y Flextable [@flextable] según corresponda mientras que la construcción de las gráficas se hicieron con el paquete Ggplot2 [@ggplot2].
+
+# Resultados
+
+Durante los tres días de muestreo se registraron un total de 16 ordenes, 35 familias, 73 géneros y 87 especies con un total de 710 individuos avistados, de los cuales el orden Passeriformes fue el más abundante con 194 individuos avistados, seguido del orden Cathartiformes con 191 individuos seguido del orden Charadriiformes con 98 individuos, en contraposición los menos abundantes fueron los ordenes Apodiformes y Ciconiiformes con 1 único individuo y el orden Gruiformes con 2 individuos.
+
+A nivel de familias, la más abundante por mucho fue la familia Cathartidae con 191 individuos, seguida de la familia Tyrannidae con 67 y la familia Ardeidae con 51, siendo las familias menos registradas Vireonidae, Trochilidae, Rallidae, Parulidae, Laridae y Fringillidae todos con un solo representante avistado, seguidos de las familias Odontophoridae, Hirundinidae y Alcedinidae con dos representantes seguido de la familia Momotidae con 3 individuos registrados.
+
+Las especies más abundantes fueron *Coragyps atratus*, *Cathartes Aura* y *Vanellus Chilensis* con 127, 63 y 43 individuos identificados respectivamente. La información completa puede consultarse en la @tbl-uno
+
+```{r}
+#| label: tbl-uno
+#| tbl-cap: "Tabla taxonomica de todas las especies observadas en campo en ambos transectos durante los tres días de muestreo."
+#| echo: false
+#| message: false
+#| warning: false
+
+library(dplyr)
+library(flextable)
+library(readr)
+
+avistamientos_totales <- read_csv("data/treated_data/avistamientos_totales.csv")
+
+tabla <- avistamientos_totales |> select(-conteo, -fecha, -punto) |> 
+  arrange(orden, familia, genero, especie) |> flextable() |> 
+  merge_v(j = c("orden", "familia", "genero", "especie")) |> theme_box() |>
+  valign(valign = "center") |>  autofit() |> theme_box()  |> 
+  set_table_properties(layout = "autofit", width = 1)
+
+tabla
+
+```
+
+Respecto a la representividad del muestreo que considera a todos los muestreos realizados durante el estudio en los dos transectos se optó por utilizar una curva de acumulación de especies mediante el método de rarefacción basada en la cantidad de individuos avistados durante la etapa de campo, esto es debido a que una gráfica basada en el esfuerzo de muestreo por días daba poca información respecto a la tendencia de acumulación de las especies, ya que, solo habrían tres puntos (uno por día) dificultando la interpretación de los datos. ( @fig-tres )
+
+Se optó por este método debido a la naturaleza de los datos, al ser pocos días de muestreo (siendo tres días en total) y una gran cantidad de individuos por especie, expresar el esfuerzo de muestreo en terminos de cantidad de individuos avistados permite conocer de forma más precisa la representatividad del muestreo y la tendencia que sigue la curva, la poca variabilidad uniforme en el error estándar (representada con un sombreado gris oscuro) permite saber que la variación entre los datos es poca, indicando que la gráfica es precisa.
+
+```{r}
+#| label: fig-tres
+#| fig-cap: "Curva de acumulación de especies realizada con el metodo rarefaction basada en la cantidad de individuos avistados, donde el eje X es la cantidad de individuos avistados y el eje Y es la cantidad de especies esperada para esa cantidad de individuos."
+#| echo: false
+#| message: false
+#| warning: false
+#| fig-width: 6
+#| fig-height: 4
+
+library(vegan)
+library(ggplot2)
+library(tidyverse)
+
+
+avistamientos_totales <- read_csv("data/treated_data/avistamientos_totales.csv")
+
+df_total <- avistamientos_totales|> select(especie, conteo, fecha) |> 
+  pivot_wider(names_from = especie, values_from = conteo, values_fill = 0, values_fn = sum) |> 
+  column_to_rownames(var = "fecha")
+
+total_individuos <- df_total |> colSums() 
+eje_x <- 1:sum(total_individuos)
+especies_esperadas <-rarefy(total_individuos, sample = eje_x, se = TRUE)
+
+a <- data.frame(n_individuos = eje_x, eje_y = especies_esperadas[1,], se = especies_esperadas[2,] )
+
+ggplot(a)+aes(x= n_individuos, y= eje_y)+
+  geom_line()+
+  geom_ribbon(aes(ymin = eje_y-se, ymax = eje_y+se),  alpha = 0.20)+theme_bw()+
+  labs(x= "Cantidad de individuos avistados", y= "Cantidad de especies esperadas")
+
+```
+
+La curva de acumulación de especies no llega a alcanzar la asíntota, indicando que la representatividad del muestreo no es ideal, sin embargo, se puede apreciar que hay una tendencia hacia la asíntota, indicando que aunque no se vieron todas las especies del sitio en los muestreos, sí se logró captar a la mayoría de ellas. La inclinación de la curva de explica mediante el hecho de que la especie *Coragyps atratus* tuvo una mayor abundancia (y por ende dominancia en los muestreos) debido a las características de la zona, cerca del relleno sanitario donde esta especie se acumula en grandes bandadas, haciendo que la pendiente de la gráfica sea menor a pesar de aumentar en gran medida el número de individuos.
+
+Al integrar la abundancia registrada durante los días de muestreo (87 especies distintas) junto con los indicadores no paramétricos CHAO1 y ACE para estimar la Riqueza a partir de datos no que no siguen una distribución normal permite conocer la Riqueza mínima real que hay de avifauna en la vía del algodón y determinar qué porcentaje de especies fueron vistas según esa estimación.( @tbl-dos )
+
+{{< pagebreak >}}
+
+```{r}
+#| label: tbl-dos
+#| tbl-cap: "Tabla resultante del uso de los indicadores no parametricos CHAO1 y ACE a partir de la abundancia registrada durante la etapa de muestreo (87 especies)"
+#| echo: false
+#| message: false
+#| warning: false
+
+
+library(tidyverse)
+library(vegan)
+
+#--- ESTIMADORES NO PARAMETRICOS PARA TODO EL MUESTREO
+
+avistamientos_totales <- read_csv("data/treated_data/avistamientos_totales.csv")
+
+df_total <- avistamientos_totales|> select(especie, conteo, fecha) |> 
+  pivot_wider(names_from = especie, values_from = conteo, values_fill = 0, values_fn = sum) |> 
+  column_to_rownames(var = "fecha")
+
+
+total <- df_total |> colSums() |> estimateR() |>data.frame() |>
+  rownames_to_column(var = "Estimador")
+
+total$estimateR.colSums.df_total.. <- round(total$estimateR.colSums.df_total.., digits = 2)
+
+
+#-- TABLA PARA MOSTRAR ESTIMADORES NO PARAMETRICOS 
+
+a <- data.frame(
+  Estimador = c("CHAO1", "ACE"),
+  "Riqueza estimada" = total[c(2,4),2],
+  "Incertidumbre" = c(sprintf("± %s", total[3,2]), sprintf("± %s", total[5,2])),
+  "Especies faltantes" = c(total[2,2] - total[1,2], total[4,2]-total[1,2] ),
+  `% representado`= c(
+    round(total[1,2]/total[2,2]*100, digits = 2),
+    round(total[1,2]/total[4,2]*100, digits= 2)
+  ), check.names = FALSE
+)
+
+library(tinytable)
+tt(a) |> theme_typst()
+#profe rodian no me regañe, yo sé que este código está horrible JDAJD
+```
+
+Para este estudio, se considera principalmente los resultados de riqueza obtenidos mediante ACE ya que es menos sensible a la presencia de especies con dos individuo registrado (doubletons) y especies con un solo individuo registrado (singletons) ya que también considera individuos cuya abundancia sea mayor o igual a 10, de esta forma suavizando los resultados respecto a CHAO1. Esto se ve reflejado en la incertidumbre que presenta cada método en la @tbl-uno, indicando que el resultado de ACE es más apropiado.
+
+En el caso de la riqueza estimada, ACE estimó una riqueza total de aproximadamente 112 especies lo cual implica que hubo una representatividad del muestreo de aproximadamente el 78% con al menos 25 especies que no fueron registradas. Los valores de CHAO1 se presentan como un sustento a las estimaciones de ACE ya que la incertidumbre de ambas estimaciones se solapan.
+
+Esto por si solo indica que existe una alta cantidad de especies conviviendo en la misma zona, sin embargo, por si solo no indica exactamente si existe predominancia de una especie sobre las demás, por lo que no permite inferir respecto a la distribución de recursos para diversos hábitos alimenticios, para conocer la distribución de las abundancias se usaron los indices de Shannon-Wiener (H') y equitatividad de Pielou (J') para apoyar los resultados obtenidos mediante CHAO1 y ACE y determinar si hay una predominancia por parte de alguna especie, los resultados se muestran en la @tbl-tres
+
+```{r}
+#| label: tbl-tres
+#| tbl-cap: "Indices de Riqueza de Shannon-Wiener (H') y equitatividad de Pielou (J') con el uso de logaritmo natural. "
+#| echo: false
+#| message: false
+#| warning: false
+
+library(tidyverse)
+library(vegan)
+library(tinytable)
+
+avistamientos_totales <- read_csv("data/treated_data/avistamientos_totales.csv")
+df_total <- avistamientos_totales|> select(especie, conteo, fecha) |> 
+  pivot_wider(names_from = especie, values_from = conteo, values_fill = 0, values_fn = sum) |> 
+  column_to_rownames(var = "fecha")
+
+abund_total <- colSums(df_total)
+
+#--- PRUENA DE SHANON Y PILOU
+shannon <- diversity(abund_total, index = "shannon")
+pielou  <- shannon / log(specnumber(abund_total))
+
+#--- TABLA DE SHANON Y PILOU
+indices_eq <- data.frame(
+  Métrica = c("Riqueza de Shannon-Wiener (H')", "Equitatividad de Pielou (J')"),
+  Valor = round(c(shannon, pielou), 3)) 
+
+tt(indices_eq) |> theme_typst()
+  
+
+```
+
+Para las comunidades de aves neo tropicales un indice de Shannon-Wiener (H') mayor a 3.5 reflejan una Riqueza alfa alta, indicando que existe una alta Riqueza de aves a nivel local con una buena disponibilidad de recursos y micro habitas para el desarrollo de dichas especies, mientras que un indice de Pielou de 0.80 implica una alta uniformidad, sugiriendo que no existe una predominancia por parte de una especie en concreto y por ende apoya la hipótesis de una buena repartición de la abundancia entre las 87 especies registradas. Aún así existen especies que ocupan una mayor abundancia respecto a otras, cosa que puede indicar cual es la tendencia actual y sentar un precedente para estudios futuros, dicha información se puede consultar en la @tbl-cuatro
+
+```{r}
+#| label: tbl-cuatro
+#| tbl-cap: "Porcentaje de ocupación total de las 10 especies más abundantes respecto al total de individuos avistados en campo, permite conocer qué especie ocupa un mayor porcentaje en el total de registros. "
+#| echo: false
+#| message: false
+#| warning: false
+
+library(tidyverse)
+library(vegan)
+library(tinytable)
+
+avistamientos_totales <- read_csv("data/treated_data/avistamientos_totales.csv")
+df_total <- avistamientos_totales|> select(especie, conteo, fecha) |> 
+  pivot_wider(names_from = especie, values_from = conteo, values_fill = 0, values_fn = sum) |> 
+  column_to_rownames(var = "fecha")
+
+abund_total <- colSums(df_total)
+
+#--- PRUENA DE SHANON Y PILOU
+shannon <- diversity(abund_total, index = "shannon")
+pielou  <- shannon / log(specnumber(abund_total))
+
+#-- -TABLA DE LAS 5 ESPECIES CON MAYOR ABUNDANCIA RELATIVA
+top5 <- data.frame(
+  Especie = names(abund_total),
+  Individuos = as.numeric(abund_total)
+) |>
+  arrange(desc(Individuos)) |>
+  mutate(`Abundancia relativa (%)` = round((Individuos / sum(Individuos)) * 100, 2)) |>
+  slice_head(n = 10)
+
+tt(top5) |> theme_typst()
+
+#Hola profe rodian, al final decidí usar las primeras 10 y me dio flojera cambiar el
+#nombre de las variables, jajasalu2
+
+```
+
+Entre las especies que ocuparon mayor porcentaje de abundancia durante la fase de campo se encuentra principalmente al *Coragyps atratus* especie adaptada a entornos urbanos especializada en carroña, durante los transectos se identificó una gran abundancia principalmente en la zona del relleno sanitario (los pocitos) cuya presencia es extremadamente común, esto debido al gran volumen de materia orgánica que ofrece la zona, el mismo patrón se repite para el *Cathartes aura* del cual no se puede explicar su menor abundancia respecto a la especie que ocupa el primer puesto.
+
+De forma general, se puede afirmar que entre los primeras 10 especies más abundantes dentro de las observaciones realizadas, las especies carroñeras ( *Coragyps atratus* y *Cathartes aura* ) ocuparon el 26.76% de los registros totales, sugiriendo una mayor predominancia respecto a otras dietas lo cual indica una gran disposición de materia orgánica entre los kilometros 15 y 13 de la vía del algodón (principalmente debido a la presencia del relleno sanitario en la zona) mientras que las aves insectívoras están representadas por aves mayormente asociadas a cuerpos de agua y lugares abiertos, representando un 16,35% de los avistamientos totales, en general, existe una mayor tendecia de abundancia entre especies relativamente comunes en espacios intervenidos (a excepción del *Campylorhynchus nuchalis* sin embargo no se puede afirmar que ejercen una predominancia sobre los recursos y habitas ya que los indices arrojan resultados asociados a una buena distribución de la abundancia, pero, sí permite hipotetizar respecto a una posible tendencia hacia la sobre posición de especies antropizadas. Sin embargo se requieren estudios más grandes y robustos para afirmar dicha hipótesis.
+
+# Conclusiones
+
+La vía del algodón entre sus kilómetros 13 y 15 presenta una alta Riqueza con una distribución de abundancia adecuada según los indices de equitatividad de Pielou (J'), Riqueza de Shannon-Wiener (H') y los estimadores no paramétricos CHAO1 y ACE donde existe una tendencia por parte de las aves carroñeras y las insectívoras asociadas a cuerpos de agua, así como de aves acostumbradas al entorno urbano/rural, cosa que se ve reflejada en el estado de las zonas consideradas durante el muestreo, compuestas principalmente por cuerpos de agua y grandes extensiones de terreno con animal de ganado, propiciando la abundancia de estas especies sobre otras, lo cual sugiere una tendencia general hacia las mismas en otras secciones de la vía del algodón o en un futuro. Aunque este estudio genera un antecedente en el estudio de la avifauna de la vía del algodón, no se puede afirmar con certeza esta ultima hipótesis debido a las limitaciones del estudio.
+
+# Recomendaciones
+
+Para futuros estudios se recomienda establecer esfuerzos de muestreo más rigurosos con mayor presupuesto y herramientas especializadas, como grabadoras profesionales de audio para las especies crípticas, así como una mayor área de estudio dentro y los lados de la vía del algodón, también se recomienda implementar métodos estadísticos más complejos y completos, que consideren aislar y cuantificar el impacto de la industrialización sobre la avifauna del sector, así como implementar la incidencia de la vegetación sobre la avifauna mediante una caracterización de las especies más abundantes.
+
+De igual forma, es recomendable establecer comparaciones de Riqueza y distribución de la abundancia entre los diversos transectos que abarquen futuros estudios para una caracterización más especifica de las aves sobre la vía así como la comparación con sitios con menor intervención industrial para establecer comparaciones realistas que permitan esclarecer de mejor forma el estado de conservación.
