@@ -1,20 +1,18 @@
 ---
 title: "Aproximación al estado actual de la riqueza de avifauna y la distribución de su abundacia en la vía del algodón, Juan mina - Tubará entre los kilómetros 13 y 15"
-format:
-  plantilla_laboratorio_ua-typst: default
+format: html
+embed-resources: true
+theme: sandstone
 author: 
 - "Nelson Pulecio"
-programa: "Biología"
-asignatura: "Zoología 3"
-sede: "Puerto Colombia - Atlántico"
 date: "today"
-linea-seccion: true
 number-sections: false
 bibliography: resources/references.bib
 csl: resources/apa.csl
-toc: true 
-toc-title: "Contenido"
 lang: es
+echo: true
+fold: true
+code-fold: true
 ---
 
 ```{=typst}
@@ -101,7 +99,6 @@ Las especies más abundantes fueron *Coragyps atratus*, *Cathartes Aura* y *Vane
 ```{r}
 #| label: tbl-uno
 #| tbl-cap: "Tabla taxonomica de todas las especies observadas en campo en ambos transectos durante los tres días de muestreo."
-#| echo: false
 #| message: false
 #| warning: false
 
@@ -128,7 +125,6 @@ Se optó por este método debido a la naturaleza de los datos, al ser pocos día
 ```{r}
 #| label: fig-tres
 #| fig-cap: "Curva de acumulación de especies realizada con el metodo rarefaction basada en la cantidad de individuos avistados, donde el eje X es la cantidad de individuos avistados y el eje Y es la cantidad de especies esperada para esa cantidad de individuos."
-#| echo: false
 #| message: false
 #| warning: false
 #| fig-width: 6
@@ -167,7 +163,6 @@ Al integrar la abundancia registrada durante los días de muestreo (87 especies 
 ```{r}
 #| label: tbl-dos
 #| tbl-cap: "Tabla resultante del uso de los indicadores no parametricos CHAO1 y ACE a partir de la abundancia registrada durante la etapa de muestreo (87 especies)"
-#| echo: false
 #| message: false
 #| warning: false
 
@@ -217,7 +212,6 @@ Esto por si solo indica que existe una alta cantidad de especies conviviendo en 
 ```{r}
 #| label: tbl-tres
 #| tbl-cap: "Indices de Riqueza de Shannon-Wiener (H') y equitatividad de Pielou (J') con el uso de logaritmo natural. "
-#| echo: false
 #| message: false
 #| warning: false
 
@@ -251,7 +245,6 @@ Para las comunidades de aves neo tropicales un indice de Shannon-Wiener (H') may
 ```{r}
 #| label: tbl-cuatro
 #| tbl-cap: "Porcentaje de ocupación total de las 10 especies más abundantes respecto al total de individuos avistados en campo, permite conocer qué especie ocupa un mayor porcentaje en el total de registros. "
-#| echo: false
 #| message: false
 #| warning: false
 
@@ -270,7 +263,7 @@ abund_total <- colSums(df_total)
 shannon <- diversity(abund_total, index = "shannon")
 pielou  <- shannon / log(specnumber(abund_total))
 
-#-- -TABLA DE LAS 5 ESPECIES CON MAYOR ABUNDANCIA RELATIVA
+#-- -TABLA DE LAS 10 ESPECIES CON MAYOR ABUNDANCIA RELATIVA
 top5 <- data.frame(
   Especie = names(abund_total),
   Individuos = as.numeric(abund_total)
